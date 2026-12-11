@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Five Letter Game</title>
+</head>
+<body>
+  <h1>Download Five Letter Game</h1>
+  <p id="status">Opening the app store…</p>
+  <nav id="store-links" hidden>
+    <ul>
+      <li><a href="https://apps.apple.com/app/id6746115265">Download on the Apple App Store</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.nerdsunited.fivelettergame">Get it on Google Play</a></li>
+    </ul>
+  </nav>
+  <noscript>
+    <ul>
+      <li><a href="https://apps.apple.com/app/id6746115265">Download on the Apple App Store</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.nerdsunited.fivelettergame">Get it on Google Play</a></li>
+    </ul>
+  </noscript>
+  <script>
+    (function () {
+      var appleStore = 'https://apps.apple.com/app/id6746115265';
+      var playStore = 'https://play.google.com/store/apps/details?id=com.nerdsunited.fivelettergame';
+      var userAgent = navigator.userAgent || '';
+      var platform = navigator.platform || '';
+      var isAndroid = /Android/i.test(userAgent);
+      var isIOS = /iPhone|iPad|iPod/i.test(userAgent) ||
+        (/Macintosh/i.test(userAgent) && 'ontouchend' in document);
+      var isMac = !isIOS && (/Macintosh|Mac OS X/i.test(userAgent) || /Mac/i.test(platform));
+      var target = isAndroid ? playStore : (isIOS || isMac ? appleStore : null);
+      var status = document.getElementById('status');
+      var links = document.getElementById('store-links');
+      var fallbackTimer;
+
+      function showLinks() {
+        clearTimeout(fallbackTimer);
+        status.textContent = 'Choose your app store:';
+        links.hidden = false;
+      }
+
+      if (!target) {
+        showLinks();
+        return;
+      }
+
+      fallbackTimer = setTimeout(showLinks, 2500);
+      try {
+        window.location.replace(target);
+      } catch (error) {
+        showLinks();
+      }
+    }());
+  </script>
+</body>
+</html>
